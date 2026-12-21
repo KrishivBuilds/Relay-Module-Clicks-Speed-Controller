@@ -308,20 +308,7 @@ Possible improvements include:
 - Adding adjustable speed presets.
 - Creating a more advanced relay control interface.
 
----
-
-## 📷 13. Project Gallery
-
-Project photographs and circuit diagrams will be added here.
-
-| Photograph | Description |
-|---|---|
-| Project Overview | Complete Arduino circuit |
-| Circuit Diagram | Full wiring connections |
-| Project Working | Relay operating |
-| Potentiometer Control | Speed adjustment demonstration |
-
-## 📜14. License
+## 📜13. License
 
 This project is intended for educational and DIY electronics experimentation.
 
