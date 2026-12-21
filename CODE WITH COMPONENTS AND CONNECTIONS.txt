@@ -1,0 +1,113 @@
+# ARDUINO RELAY CLICK SPEEDER
+### KrishivBuilds
+
+## 1. COMPONENTS REQUIRED
+
+1. Arduino Uno R3
+2. 5V Relay Module (SRD-05VDC-SL-C)
+3. 10k Potentiometer
+4. Jumper Wires
+5. USB Cable
+
+## 2. CIRCUIT CONNECTIONS
+
+### Potentiometer
+
+| Potentiometer Pin | Arduino Connection |
+|---|---|
+| Outer Pin 1 | 5V |
+| Middle Pin | A0 |
+| Outer Pin 2 | GND |
+
+### Relay Module
+
+| Relay Module Pin | Arduino Connection |
+|---|---|
+| VCC | 5V |
+| GND | GND |
+| IN | Digital Pin 8 |
+
+**Important:** This project only demonstrates relay switching. Do not connect household electrical appliances or mains electricity to the relay.
+
+## 3. WORKING PRINCIPLE
+
+The potentiometer controls the switching speed of the relay.
+
+- Turning the potentiometer changes its analog reading.
+- Arduino reads the value through analog pin A0.
+- The Arduino converts that reading into a time delay.
+- The relay switches ON and OFF according to that delay.
+- Turning the potentiometer changes the clicking speed.
+
+## 4. ARDUINO CODE
+========================================
+             KrishivBuilds LABS
+        ARDUINO RELAY CLICK SPEEDER
+========================================
+
+Components:
+- Arduino Uno R3
+- 5V Relay Module
+- Potentiometer
+
+Connections:
+
+POTENTIOMETER:
+Outer Pin 1 -> 5V
+Middle Pin  -> A0
+Outer Pin 2 -> GND
+
+RELAY MODULE:
+VCC -> 5V
+GND -> GND
+IN  -> D8
+
+========================================
+*/
+
+const int relayPin = 8;
+const int potPin = A0;
+
+const int RELAY_ON = HIGH;
+const int RELAY_OFF = LOW;
+
+void setup() {
+  pinMode(relayPin, OUTPUT);
+  digitalWrite(relayPin, RELAY_OFF);
+}
+
+void loop() {
+
+  // Read potentiometer
+  int potValue = analogRead(potPin);
+
+  // Set switching delay
+  int delayTime = map(potValue, 0, 1023, 1500, 300);
+
+  // Relay ON
+  digitalWrite(relayPin, RELAY_ON);
+  delay(delayTime);
+
+  // Relay OFF
+  digitalWrite(relayPin, RELAY_OFF);
+  delay(delayTime);
+}
+
+
+**Note:** If your relay module is active-LOW, reverse the HIGH and LOW values of `RELAY_ON` and `RELAY_OFF`.
+
+## 5. EXPECTED RESULT
+
+When the Arduino is powered through USB:
+
+- The relay starts clicking.
+- Turning the potentiometer changes the clicking speed.
+- Turning it in one direction increases the delay.
+- Turning it in the opposite direction decreases the delay.
+
+The relay is a mechanical component, so avoid running it continuously at high switching speeds.
+
+---
+
+**KrishivBuilds**  
+*Learn. Build. Experiment.*
